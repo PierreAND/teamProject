@@ -1,0 +1,13 @@
+{
+  "extends": "@adonisjs/tsconfig/tsconfig.app.json",
+  "compilerOptions": {
+    "rootDir": "./",
+    "outDir": "./build",
+    "strict": true,
+    "strictNullChecks": true,
+    "skipLibCheck": true,
+/*    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,*/
+    "target": "ES2020", // ou plus récent si possible
+  }
+}

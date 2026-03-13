@@ -1,0 +1,151 @@
+<div class="session-tracker">
+  <div class="map_container">
+  <div #map
+       class="map"
+       leaflet
+       [leafletOptions]="mapOptions"
+       (leafletMapReady)="mapReady($event)"
+  >
+    <div [leafletLayer]="drawnItems!"></div>
+    <div [leafletLayer]="drawSessionPath!"></div>
+    <div [leafletLayer]="markerGroup!"></div>
+
+  </div>
+  </div>
+  <div class="controls">
+    <div class="metrics_container">
+      <div class="timer">{{ this.displayTime }}</div>
+      <div class="controls_timer">
+        <p-button severity="success" (click)="startTimer()">
+          <i class="pi pi-play-circle" style="font-size: 1.2rem" ></i>
+        </p-button>
+        <p-button severity="info" (click)="pauseTimer()" *ngIf="timerState() === 'start' || timerState() === 'stop'">
+          <i class="pi pi-pause-circle" style="font-size: 1.2rem"></i>
+        </p-button>
+        <p-button severity="contrast" (click)="resetTimer()" *ngIf="timerState() === 'pause'">
+          <i class="pi pi-refresh" style="font-size: 1.2rem"></i>
+        </p-button>
+        <p-button severity="danger" (click)="stopTimerConfirmation($event)">
+          <i class="pi pi-stop-circle" style="font-size: 1.2rem"></i>
+        </p-button>
+      </div>
+      <div class="metrics">
+        <div class="data">
+          <img src="/distance.png"/>
+          {{currentSessionMetrics.distance.toFixed(1)}} m
+        </div>
+        <div class="data">
+          <img src="/fusee.png"/>
+          {{currentSessionMetrics.speed.toFixed(1)}} km/h
+        </div>
+        <!-- <div class="data">
+          <img src="/pourcentage.png"/>
+          effectué: 12%
+        </div>
+        <div class="data">
+          <img src="/distance.png"/>
+          un truc
+        </div> -->
+      </div>
+    </div>
+ <!--   <p-button severity="success">
+      <i class="pi pi-chart-bar" style="font-size: 1.2rem" (click)="this.displayMetrics = true"></i>
+    </p-button>-->
+  </div>
+</div>
+
+<p-sidebar [(visible)]="displayMetrics" [showCloseIcon]="false" position="right">
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center header">
+    <img class="header_img" src="{{this.headerMessage[this.timerState()].img}}"/>
+      {{this.headerMessage[this.timerState()].message}}
+    </div>
+  </ng-template>
+  <div class="metrics_container">
+  <div class="timer">{{ this.displayTime }}</div>
+  <div class="controls_timer">
+    <p-button severity="success" (click)="startTimer()">
+      <i class="pi pi-play-circle" style="font-size: 1.2rem" ></i>
+    </p-button>
+    <p-button severity="info" (click)="pauseTimer()" *ngIf="timerState() === 'start' || timerState() === 'stop'">
+      <i class="pi pi-pause-circle" style="font-size: 1.2rem"></i>
+    </p-button>
+    <p-button severity="contrast" (click)="resetTimer()" *ngIf="timerState() === 'pause'">
+      <i class="pi pi-refresh" style="font-size: 1.2rem"></i>
+    </p-button>
+    <p-button severity="danger" (click)="stopTimerConfirmation($event)">
+      <i class="pi pi-stop-circle" style="font-size: 1.2rem"></i>
+    </p-button>
+  </div>
+    <div class="metrics">
+      <div class="data">
+        <img src="/distance.png"/>
+        parcouru: {{currentSessionMetrics.distance.toFixed(1)}} m
+      </div>
+      <div class="data">
+        <img src="/fusee.png"/>
+        vitesse: {{currentSessionMetrics.speed.toFixed(1)}} km/h
+        </div>
+          <!-- <div class="data">
+            <img src="/pourcentage.png"/>
+            effectué: 12%
+          </div>
+          <div class="data">
+            <img src="/distance.png"/>
+            un truc
+          </div> -->
+    </div>
+  </div>
+  <p-button class="close_metrics" severity="danger" (click)="this.displayMetrics = false">
+    <i class="pi pi-times" style="font-size: 1.2rem"></i>
+  </p-button>
+</p-sidebar>
+
+<p-confirmDialog />
+
+<p-dialog header="Session terminée !" [modal]="true" [(visible)]="displaySaveSessionModal" [style]="{ width: '25rem' }">
+  <form [formGroup]="saveSessionForm">
+
+
+    <p-rating formControlName="rank" stars="5">
+      <ng-template pTemplate="onicon">
+        <img
+          src="/star.png"
+          width="50px"
+          height="50px" />
+      </ng-template>
+      <ng-template pTemplate="officon">
+        <img
+          src="/star%20inactive.png"
+          width="50px"
+          height="50px" />
+      </ng-template>
+    </p-rating>
+
+    <textarea
+      rows="5"
+      cols="30"
+      pInputTextarea
+      formControlName="description"
+      placeholder="commentaire"
+    >
+</textarea>
+  </form>
+  <div class="flex justify-content-end gap-2">
+    <p-button label="Cancel" severity="secondary" (onClick)="displaySaveSessionModal = false" />
+    <p-button label="Save" (onClick)="saveSession()" />
+  </div>
+</p-dialog>
+
+<!--<div *ngIf="isLoading" class="loader">
+  <p-progressSpinner ariaLabel="loading" />
+</div>-->
+
+<div class="card flex justify-content-center toast">
+  <p-toast />
+</div>
+
+<div class="loader_2 flex justify-center" *ngIf="userIsLocated">
+  <p-progressSpinner *ngIf="userIsLocated" ariaLabel="loading" [style]="{ width: '50px', height: '50px' }" />
+</div>
+

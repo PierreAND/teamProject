@@ -1,0 +1,47 @@
+<div class="comments-container">
+    <div class="comments-header" (click)="toggleComments()">
+      <div class="header-content">
+        <h3>Commentaires</h3>
+        <span class="comment-count">({{comments.length}})</span>
+      </div>
+      <i class="toggle-icon">{{ isExpanded ? '▼' : '▶' }}</i>
+    </div>
+
+    <div class="comments-content" [style.display]="isExpanded ? 'block' : 'none'">
+      <div class="comment-form">
+        <div class="input-wrapper">
+            <form [formGroup]="newCommentForm" class="form-comment">
+          <input
+            type="text"
+            formControlName="content"
+            placeholder="Ajouter un commentaire..."
+            class="comment-input"
+            [class.active]="isInputFocused"
+            (focus)="isInputFocused = true"
+            (blur)="isInputFocused = false"
+            (keyup.enter)="addComment()"
+          >
+        </form>
+          <button class="send-button"
+                  [class.active]="newComment.trim().length > 0"
+                  (click)="addComment()">
+            <i>➤</i>
+          </button>
+        </div>
+      </div>
+
+      <div class="comments-list">
+        <div class="comment-item" *ngFor="let comment of comments">
+          <div class="comment-header">
+            <span class="user-name">{{comment.user!.pseudo}}</span>
+            <span class="comment-date">{{comment.createdAt | date:'dd/MM/yyyy'}}</span>
+          </div>
+          <p class="comment-content">{{comment.content}}</p>
+        </div>
+
+        <div class="no-comments" *ngIf="comments.length === 0">
+          <p>Aucun commentaire pour le moment. Soyez le premier à commenter !</p>
+        </div>
+      </div>
+    </div>
+  </div>

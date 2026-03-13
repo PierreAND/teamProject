@@ -1,0 +1,107 @@
+<!--
+<div id="map" style="height: 500px;"></div>
+<div *ngIf="distanceKm && durationFormatted">
+  <p>Distance totale : {{ distanceKm | number: '1.0-2' }} km</p>
+  <p>Durée totale : {{ durationFormatted }}</p>
+</div>-->
+<div class="search_container">
+<p-inputGroup>
+  <input type="text" pInputText placeholder="Votre destination" [(ngModel)]="mapSettings.searchQuery" />
+  <button type="button" pButton label="Search" (click)="search()"></button>
+</p-inputGroup>
+  <button type="button" pButton label="Save" class="p-button-success" (click)="openSaveModal()"></button>
+</div>
+
+<div class="map_container">
+  <div class="metrics_container">
+    <div class="metric_data">
+      <div class="metrics" >
+        <img src="/distance.png"/>
+        <div class="data">Distance totale : {{ hikeMetrics.distance.toFixed(2)}} mètres</div>
+      </div>
+      <div class="metrics" >
+        <img src="/temps.png"/>
+        <div class="data">Durée totale : {{ convertSecondsToTime(hikeMetrics.duration)}} heures</div>
+      </div>
+      <div class="metrics">
+        <img src="/ajouter.png"/>
+        <div class="data">Dénivelé positif: {{ hikeMetrics.ascent.toFixed(1)}} mètres</div>
+      </div>
+      <div class="metrics">
+        <img src="/retirer.png"/>
+        <div class="data">Dénivelé négatif: {{ hikeMetrics.descent.toFixed(1)}} mètres</div>
+      </div>
+    </div>
+    <!-- <div class="card" style="height: 400px;">
+       <p-chart #chart type="line" [data]="data()" [options]="options" />
+     </div>-->
+  </div>
+  <div #map
+       class="map"
+       leaflet
+       leafletDraw
+       [leafletOptions]="mapOptions"
+       [leafletLayersControl]="layersControlOptions"
+       [leafletDrawOptions]="drawOptions"
+       (leafletMapReady)="mapReady($event)"
+  >
+    <div [leafletLayer]="drawnItems!"></div>
+
+  </div>
+
+  <div class="metrics_container_mobile">
+    <div class="metric_data_mobile">
+      <div class="metrics_mobile" >
+        <img src="/distance.png"/>
+        <div class="data">Distance totale : {{ hikeMetrics.distance.toFixed(2)}} mètres</div>
+      </div>
+      <div class="metrics_mobile" >
+        <img src="/temps.png"/>
+        <div class="data">Durée totale : {{ convertSecondsToTime(hikeMetrics.duration)}} heures</div>
+      </div>
+      <div class="metrics_mobile">
+        <img src="/ajouter.png"/>
+        <div class="data">Dénivelé positif: {{ hikeMetrics.ascent.toFixed(1)}} mètres</div>
+      </div>
+      <div class="metrics_mobile">
+        <img src="/retirer.png"/>
+        <div class="data">Dénivelé négatif: {{ hikeMetrics.descent.toFixed(1)}} mètres</div>
+      </div>
+    </div>
+<!--  <div class="card" style="height: 400px;">
+    <p-chart #chart type="line" [data]="data()" [options]="options" />
+  </div>-->
+  </div>
+
+</div>
+<div class="card" style="height: 400px;">
+  <p-chart #chart type="line" [data]="data()" [options]="options" />
+</div>
+<div class="card flex justify-content-center">
+  <p-toast />
+</div>
+
+<p-dialog header="Sauvegarder" [modal]="true" [(visible)]="visible" [style]="{ width: '25rem' }">
+  <span class="p-text-secondary block mb-5">Donnez un nom à votre parcours !</span>
+  <div class="flex align-items-center gap-3 mb-3">
+    <form [formGroup]="saveHikeForm">
+    <label for="Hike name" class="font-semibold w-6rem">nom</label>
+    <input pInputText id="Hike name" class="flex-auto" autocomplete="off" formControlName="title" />
+      <label for="description" class="font-semibold w-6rem">description</label>
+      <textarea
+        id="description"
+        rows="5"
+        cols="30"
+        pInputTextarea
+        formControlName="description"
+      >
+    </textarea>
+    </form>
+  </div>
+  <div class="flex justify-content-end gap-2">
+    <p-button label="Cancel" severity="secondary" (onClick)="visible = false" />
+    <p-button label="Save" (onClick)="saveHike()" />
+  </div>
+</p-dialog>
+
+

@@ -1,0 +1,147 @@
+@import '../../../styles/mixins';
+@import '../../../styles/variables';
+
+.comments-section {
+  @include card-container;
+  padding: 2rem;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+
+  .comments-header {
+    @include section-header;
+    margin-bottom: 1.5rem;
+
+    h3 {
+      @include subtitle-font;
+      color: $burgundy;
+      margin: 0;
+    }
+  }
+
+  .comment-form {
+    @include flex-container(row, center, stretch);
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    .input-wrapper {
+      @include flex-grow;
+      position: relative;
+
+      input {
+        @include input-base;
+        padding-right: 3rem; // Espace pour l'icône
+        width: 100%;
+
+        &:focus {
+          @include input-focus;
+        }
+      }
+
+      .emoji-button {
+        @include icon-button;
+        position: absolute;
+        right: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+
+        &:hover {
+          @include icon-button-hover;
+        }
+      }
+    }
+
+    .submit-button {
+      @include button-primary;
+      min-width: 120px;
+
+      &:disabled {
+        @include button-disabled;
+      }
+    }
+  }
+
+  .comments-list {
+    @include flex-container(column, flex-start, stretch);
+    gap: 1rem;
+
+    .comment-item {
+      @include card-container;
+      padding: 1rem;
+      background: $light-gray;
+
+      .comment-header {
+        @include flex-container(row, space-between, center);
+        margin-bottom: 0.5rem;
+
+        .user-info {
+          @include flex-container(row, flex-start, center);
+          gap: 0.5rem;
+
+          .avatar {
+            @include avatar(32px);
+          }
+
+          .username {
+            @include body-font-bold;
+            color: $burgundy;
+          }
+        }
+
+        .timestamp {
+          @include small-text;
+          color: $taupe;
+        }
+      }
+
+      .comment-content {
+        @include body-font;
+        color: $dark;
+        margin: 0.5rem 0;
+      }
+
+      .comment-actions {
+        @include flex-container(row, flex-end, center);
+        gap: 0.5rem;
+
+        button {
+          @include icon-button-small;
+
+          &.like-button {
+            color: $burgundy;
+
+            &.active {
+              @include icon-button-active;
+            }
+          }
+
+          &.reply-button {
+            color: $taupe;
+          }
+        }
+      }
+    }
+  }
+
+  .load-more {
+    @include button-secondary;
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+// Responsive adjustments
+@include media-breakpoint-down(md) {
+  .comments-section {
+    padding: 1rem;
+
+    .comment-form {
+      flex-direction: column;
+
+      .submit-button {
+        width: 100%;
+      }
+    }
+  }
+}

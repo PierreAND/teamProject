@@ -1,0 +1,66 @@
+<div class="detail-container" *ngIf="hike">
+  <button class="back-button" (click)="goBack()">
+    <span>←</span> Retour aux parcours
+  </button>
+
+  <div class="detail-card">
+    <div class="detail-grid">
+      <div class="info-column">
+        <div class="detail-header">
+          <h1>{{hike.title}}</h1>
+
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <i>🏃</i>
+            <span>{{ (hike.distance / 1000).toFixed(2) }} km</span>
+          </div>
+          <div class="stat-card">
+            <i>⛰️</i>
+            <span>{{hike.elevation}} m</span>
+          </div>
+          <div class="stat-card">
+            <i>📅</i>
+            <span>{{hike.createdAt | date:'dd/MM/yyyy'}}</span>
+          </div>
+          <div class="stat-card">
+            <i>🔥</i>
+            <span>{{difficulty}}</span>
+          </div>
+
+        </div>
+
+        <p-chart id="chart" #chart type="line" [data]="this.chartData" [options]="options" />
+
+        <div class="description-section">
+          <h2>Description</h2>
+          <p>{{hike.description}}</p>
+        </div>
+
+        <div class="action-buttons">
+          <button class="start-button" (click)="goToSessionScreen()">Commencer une session</button>
+
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="map-container">
+          <div #map
+               class="map"
+               leaflet
+               [leafletOptions]="mapOptions"
+               (leafletMapReady)="mapReady($event)">
+
+            <div [leafletLayer]="drawSessionPath!"></div>
+          </div>
+        </div>
+        <!--<app-carousel></app-carousel>-->
+      </div>
+    </div>
+
+    <div class="comments-section">
+      <app-comment-list [hikeId]="hike.id"></app-comment-list>
+    </div>
+  </div>
+</div>

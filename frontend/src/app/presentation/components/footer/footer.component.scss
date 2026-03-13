@@ -1,0 +1,144 @@
+@import "../../../../styles/mixins";
+@import "../../../../styles/variables";
+
+.footer {
+  background: darken($teal, 30%);
+  color: $white;
+  padding: 4rem 0 2rem;
+  margin-top: 4rem;
+}
+
+.container {
+  @include container;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr;
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand {
+  h3 {
+    @include title-font;
+    color: $white;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: rgba($white, 0.8);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.link-group {
+  h4 {
+    color: $white;
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+  }
+
+  a {
+    display: block;
+    color: rgba($white, 0.8);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $white;
+      transform: translateX(5px);
+    }
+  }
+}
+
+.footer-social {
+  h4 {
+    color: $white;
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba($white, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $white;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba($white, 0.2);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba($white, 0.1);
+  text-align: center;
+
+  p {
+    color: rgba($white, 0.6);
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 3rem 0 1.5rem;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .link-group {
+    text-align: center;
+
+    a:hover {
+      transform: none;
+    }
+  }
+
+  .footer-social {
+    text-align: center;
+
+    .social-links {
+      justify-content: center;
+    }
+  }
+} 

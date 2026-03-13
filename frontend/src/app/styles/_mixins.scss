@@ -1,0 +1,91 @@
+// Layout mixins
+@mixin flex-container($direction: row, $justify: flex-start, $align: stretch) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin flex-grow {
+  flex: 1;
+}
+
+// Card mixins
+@mixin card-container {
+  background: $white;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-sm;
+}
+
+// Input mixins
+@mixin input-base {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba($taupe, 0.2);
+  border-radius: $border-radius-md;
+  font-size: 1rem;
+  color: $dark;
+  background: $white;
+  transition: all 0.2s ease;
+
+  &::placeholder {
+    color: rgba($taupe, 0.6);
+  }
+}
+
+@mixin input-focus {
+  border-color: $burgundy;
+  box-shadow: 0 0 0 2px rgba($burgundy, 0.1);
+  outline: none;
+}
+
+// Button mixins
+@mixin icon-button {
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: $border-radius-sm;
+  color: $taupe;
+  transition: all 0.2s ease;
+}
+
+@mixin icon-button-hover {
+  background: rgba($taupe, 0.1);
+  color: $burgundy;
+}
+
+@mixin icon-button-small {
+  @include icon-button;
+  padding: 0.25rem;
+  font-size: 0.875rem;
+}
+
+@mixin icon-button-active {
+  color: $burgundy;
+  background: rgba($burgundy, 0.1);
+}
+
+// Avatar mixin
+@mixin avatar($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  object-fit: cover;
+  background: $light-gray;
+}
+
+// Typography mixins
+@mixin small-text {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@mixin body-font {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@mixin body-font-bold {
+  @include body-font;
+  font-weight: 600;
+} 

@@ -1,0 +1,59 @@
+<div class="detail-container" *ngIf="session">
+  <button class="back-button" (click)="goBack()">
+    <span>←</span> Retour
+  </button>
+
+  <div class="detail-card">
+    <div class="detail-grid">
+      <div class="info-column">
+        <div class="detail-header">
+          <h1>Session #{{session.id}}</h1>
+          <div class="session-date">
+            {{session.date | date:'dd/MM/yyyy'}}
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <i>🏃</i>
+            <span>{{ session.distance }} m</span>
+          </div>
+          <div class="stat-card">
+            <i>⭐</i>
+            <span>{{session.rank}}/5</span>
+          </div>
+          <div class="stat-card">
+            <i>⏱️</i>
+            <span>{{getSessionDuration()}}</span>
+          </div>
+          <div class="stat-card" *ngIf="session.weather">
+            <i>🌤️</i>
+            <span>{{session.weather}}</span>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <div #map
+               class="map"
+               leaflet
+               [leafletOptions]="mapOptions"
+               (leafletMapReady)="mapReady($event)">
+
+            <div [leafletLayer]="drawSessionPath!"></div>
+          </div>
+        </div>
+
+        <p-chart *ngIf="chartData" type="line" [data]="chartData" [options]="options" height="200px"/>
+
+        <div class="description-section">
+          <h2>Description</h2>
+          <p>{{session.description}}</p>
+        </div>
+
+      <!--  <div class="action-buttons">
+          <button class="start-button" (click)="startSession()">Commencer une nouvelle session</button>
+        </div>-->
+      </div>
+    </div>
+  </div>
+</div>

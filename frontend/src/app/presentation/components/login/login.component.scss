@@ -1,0 +1,71 @@
+@import "../../../../styles/mixins";
+@import "../../../../styles/variables";
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba($sage, 0.1), rgba($teal, 0.1));
+  
+  form {
+    @include card;
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem;
+    
+    h2 {
+      @include title-font;
+      color: $burgundy;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+      
+      label {
+        @include body-font;
+        display: block;
+        margin-bottom: 0.5rem;
+        color: $taupe;
+      }
+      
+      input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid rgba($sage, 0.3);
+        border-radius: $border-radius-md;
+        @include body-font;
+        transition: $transition-base;
+        
+        &:focus {
+          outline: none;
+          border-color: $teal;
+          box-shadow: 0 0 0 3px rgba($teal, 0.1);
+        }
+      }
+    }
+    
+    button {
+      @include button-primary;
+      width: 100%;
+      margin-top: 1rem;
+      
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    padding: 1rem;
+    
+    form {
+      padding: 1.5rem;
+    }
+  }
+} 

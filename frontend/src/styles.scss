@@ -1,0 +1,86 @@
+@import "../node_modules/leaflet/dist/leaflet.css";
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+@import "./styles/variables";
+@import "./styles/variables";
+
+.p-button{
+/*  color: white !important;*/
+/*  background: #53917E !important;*/
+  border: none !important;
+}
+
+/*
+.p-toast-top-right{
+  width: 80%!important;
+}
+*/
+
+
+.p-dialog{
+  width: 25rem !important;
+  @media (max-width: 768px) {
+    width: 98% !important;
+  }
+}
+
+.p-toast-top-right{
+  @media (max-width: 768px) {
+    width: 80% !important;
+  }
+}
+
+body {
+    background-color: white;
+}
+
+button {
+    cursor: pointer;
+}
+
+.leaflet-draw-draw-polygon{
+  display: none !important;
+}
+.leaflet-draw-draw-marker{
+  display: none !important;
+}
+.leaflet-draw-draw-circlemarker{
+  display: none !important;
+}
+
+
+.leaflet-control-zoom{
+  display: none !important;
+}
+.toast_container{
+  position: fixed;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 9999;
+}
+
+.btn-add {
+  background: $teal;
+  color: $white;
+  width: 150px;
+  height: 30px;
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border: none;
+
+  &:hover {
+    background: darken($teal, 5%);
+    transform: translateY(-2px);
+  }
+}
+
+

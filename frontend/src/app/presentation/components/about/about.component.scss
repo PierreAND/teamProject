@@ -1,0 +1,172 @@
+@import "../../../../styles/mixins";
+@import "../../../../styles/variables";
+
+.about-page {
+  min-height: 100vh;
+}
+
+// Hero Section
+.hero-section {
+  background: linear-gradient(135deg, $teal, darken($teal, 20%));
+  color: $white;
+  padding: 6rem 0;
+  text-align: center;
+  margin-bottom: 4rem;
+
+  .container {
+    @include container;
+  }
+
+  h1 {
+    @include title-font;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+}
+
+// Steps Section
+.steps-section {
+  padding: 4rem 0;
+  background: #f8f8f8;
+
+  .container {
+    @include container;
+    text-align: center;
+  }
+
+  h2 {
+    @include title-font;
+    margin-bottom: 2rem;
+    color: $burgundy;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .step-card {
+    background: $white;
+    padding: 2rem;
+    border-radius: $border-radius-lg;
+    box-shadow: 0 4px 12px rgba($dark, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba($dark, 0.15);
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: $teal;
+      color: $white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+    }
+
+    h3 {
+      @include subtitle-font;
+      margin-bottom: 1rem;
+      color: $burgundy;
+    }
+
+    p {
+      color: $taupe;
+      line-height: 1.5;
+    }
+  }
+}
+
+// Call to Action Section
+.cta-section {
+  background: $white;
+  padding: 4rem 0;
+  text-align: center;
+
+  .container {
+    @include container;
+  }
+
+  h2 {
+    @include title-font;
+    color: $teal;
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+
+    button {
+      min-width: 180px;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: $border-radius-md;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+
+      &.btn-primary {
+        background: $teal;
+        color: $white;
+
+        &:hover {
+          background: darken($teal, 10%);
+          transform: translateY(-3px);
+          box-shadow: 0 6px 20px rgba($dark, 0.2);
+        }
+      }
+
+      &.btn-secondary {
+        background: $white;
+        color: $teal;
+        border: 2px solid $teal;
+
+        &:hover {
+          background: rgba($teal, 0.1);
+          transform: translateY(-3px);
+          box-shadow: 0 6px 20px rgba($dark, 0.2);
+        }
+      }
+    }
+  }
+}
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem; 
+
+  button {
+    min-width: 150px; 
+    padding: 0.8rem 1.5rem; 
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column; 
+    align-items: center;
+
+    button {
+      width: 100%; 
+      max-width: 300px; 
+    }
+  }
+}
+

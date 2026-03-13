@@ -1,0 +1,251 @@
+@import "../../../../styles/mixins";
+@import "../../../../styles/variables";
+
+.detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(to bottom, rgba($sage, 0.05), transparent);
+
+  @media (max-width: 768px) {
+   /* padding: 1.5rem 1rem;*/
+    padding: 0;
+  }
+}
+
+.back-button {
+  @include button-secondary;
+  margin-bottom: 2.5rem;
+/*  margin-top: 2rem;*/
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 30px;
+  background: $white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    margin-top: 2rem;
+  }
+
+  span {
+    margin-right: 0.5rem;
+    transition: transform 0.3s ease;
+    color: $burgundy;
+  }
+
+  &:hover {
+    background: $white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    span {
+      transform: translateX(-5px);
+    }
+  }
+}
+
+.detail-card {
+  @include card;
+  background: $white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+}
+
+.detail-header {
+  margin-bottom: 3rem;
+  text-align: center;
+  position: relative;
+
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, $sage, $burgundy);
+    border-radius: 2px;
+  }
+
+  h1 {
+    @include title-font;
+    color: $burgundy;
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  .session-date {
+    color: $taupe;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: linear-gradient(145deg, $white, rgba($sage, 0.1));
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba($sage, 0.1);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    border-color: rgba($sage, 0.2);
+  }
+
+  i {
+    font-size: 1.5rem;
+    color: $burgundy;
+  }
+
+  span {
+    color: $taupe;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+}
+
+.map-container {
+  width: 100%;
+  height: 450px;
+  margin: 3rem 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba($sage, 0.1);
+
+  @media (max-width: 768px) {
+    height: 300px;
+    margin: 2rem 0;
+  }
+}
+
+.map {
+  height: 100%;
+  width: 100%;
+}
+
+.description-section {
+  margin: 3rem 0;
+  padding: 2rem;
+  background: linear-gradient(145deg, $white, rgba($sage, 0.05));
+  border-radius: 15px;
+  border: 1px solid rgba($sage, 0.1);
+
+  h2 {
+    @include subtitle-font;
+    color: $burgundy;
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+
+    &:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: $burgundy;
+      border-radius: 1px;
+    }
+  }
+
+  p {
+    color: $taupe;
+    line-height: 1.8;
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+
+  .start-button {
+    @include button-primary;
+    padding: 1.25rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    min-width: 250px;
+    transition: all 0.3s ease;
+    background: linear-gradient(145deg, $burgundy, darken($burgundy, 10%));
+    box-shadow: 0 4px 15px rgba($burgundy, 0.2);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba($burgundy, 0.3);
+    }
+
+    &:active {
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+      padding: 1rem 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    margin-top: 2rem;
+  }
+}
+
+:host ::ng-deep .p-chart {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, $white, rgba($sage, 0.05));
+  border-radius: 15px;
+  border: 1px solid rgba($sage, 0.1);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  }
+}

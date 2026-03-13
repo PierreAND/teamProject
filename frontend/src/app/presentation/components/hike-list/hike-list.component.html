@@ -1,0 +1,43 @@
+<div class="session-list">
+  <div class="session-card" *ngFor="let session of sessions">
+    <div class="content-wrapper">
+      <div class="info-section">
+        <!-- <h2 class="title">{{session.Title}}</h2> -->
+        <div class="details-list">
+          <div class="detail-item">
+            <i class="detail-icon">🏃</i>
+            <span>{{ session.distance }} m</span>
+          </div>
+          <div class="detail-item">
+            <i class="pi pi-calendar" style="color: green"></i>
+            <span>{{ formatDate(session.createdAt!) }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-section">
+        <!-- <img [src]="assets/images/default-map.jpg"
+             onError="this.src='assets/images/default-map.jpg'"> -->
+      </div>
+      <div class="action-section">
+        <div class="bouton-session">
+          <button class="btn-secondary" (click)="onDetailsClick(session)">
+            Détails
+          </button>
+          <button (click)="confirm1($event, session.id!)">Delete</button>
+        </div>
+
+        <div class="card flex justify-center">
+          <p-rating [(ngModel)]="session.rank">
+            <ng-template pTemplate="onicon">
+              <img src="/star.png" width="20px" height="20px" />
+            </ng-template>
+            <ng-template pTemplate="officon">
+              <img src="/star%20inactive.png" width="20px" height="20px" />
+            </ng-template>
+          </p-rating>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p-confirmDialog />

@@ -1,0 +1,156 @@
+@import 'variables';
+
+// Typography Mixins
+@mixin title-font {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+@mixin subtitle-font {
+  font-family: $font-family-base;
+  font-weight: $font-weight-medium;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+@mixin body-font {
+  font-family: $font-family-base;
+  font-weight: $font-weight-regular;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+// Button Mixins
+@mixin button-base {
+  @include body-font;
+  padding: 0.75rem 1.5rem;
+  border-radius: $border-radius-md;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba($dark, 0.1);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: $teal;
+  color: $white;
+
+  &:hover {
+    background: darken($teal, 5%);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: transparent;
+  border: 2px solid $teal;
+  color: $teal;
+
+  &:hover {
+    background: rgba($teal, 0.1);
+  }
+}
+
+// Card Mixins
+@mixin card {
+  background: $white;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 4px 6px rgba($dark, 0.1);
+  overflow: hidden;
+}
+
+// Detail Item Mixin
+@mixin detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba($sage, 0.1);
+  border-radius: $border-radius-md;
+
+  .detail-icon {
+    font-size: 1.5rem;
+  }
+
+  .detail-label {
+    color: $taupe;
+    font-size: 14px;
+  }
+
+  .detail-value {
+    color: $dark;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// Responsive Mixins
+@mixin mobile {
+  @media (max-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin vignette {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba($teal, 0.6),
+      rgba($burgundy, 0.4)
+    );
+    z-index: 1;
+  }
+}
+
+@mixin diagonal-clip {
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+  overflow: hidden;
+}
+
+@mixin container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 0 1rem;
+  }
+}

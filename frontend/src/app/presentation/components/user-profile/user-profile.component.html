@@ -1,0 +1,43 @@
+<div class="user-profile">
+  <div *ngIf="user; else noUser">
+    <div *ngIf="!isEditing; else editMode">
+      <h2 class="user-name">{{ user.firstName }} {{ user.lastName }}</h2>
+      <p class="user-pseudo">{{ user.pseudo }}</p>
+      <p class="user-mail">{{ user.email }}</p>
+      <button class="edit-button" (click)="toggleEditMode()">Edit Profile</button>
+    </div>
+
+    <ng-template #editMode>
+      <form (ngSubmit)="updateUserProfile()">
+        <label>
+
+          Prenom:
+          <input [(ngModel)]="updatedUser.firstName" name="firstName" />
+        </label>
+        <label>
+          Nom de famille:
+
+          <input [(ngModel)]="updatedUser.lastName" name="lastName" />
+        </label>
+        <label>
+          Pseudo:
+          <input [(ngModel)]="updatedUser.pseudo" name="pseudo" />
+        </label>
+
+        <button type="submit">Sauvegarder</button>
+        <button type="button" (click)="toggleEditMode()">Annuler</button>
+
+      </form>
+    </ng-template>
+
+    <div class="hike-container">
+      <app-hike-card [hikes]="user!.hikes"></app-hike-card>
+    </div>
+  </div>
+
+  <ng-template #noUser>
+    <p class="no-user">User not found</p>
+  </ng-template>
+
+</div>
+

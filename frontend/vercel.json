@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://rando-track-1602f0a33abb.herokuapp.com/:path"
+    }
+  ]
+}

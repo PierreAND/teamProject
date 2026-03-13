@@ -1,0 +1,167 @@
+@import 'variables';
+@import 'mixins';
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+
+// Reset et styles de base
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $dark;
+  background-color: #f4f4f4;
+  overflow-x: hidden;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Typographie
+h1, h2, h3, h4, h5, h6 {
+  @include title-font;
+  color: $burgundy;
+  margin-bottom: 1rem;
+}
+
+p {
+  @include body-font;
+  color: $taupe;
+  margin-bottom: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: $teal;
+  transition: $transition-base;
+
+  &:hover {
+    color: darken($teal, 10%);
+  }
+}
+
+// Container global
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+// Global styles
+h1, h2, h3, h4, h5, h6 {
+  @include title-font;
+  margin-bottom: $spacing-md;
+}
+
+p {
+  @include body-font;
+  margin-bottom: $spacing-md;
+}
+
+a {
+  color: $teal;
+  text-decoration: none;
+  transition: $transition-base;
+
+  &:hover {
+    color: darken($teal, 10%);
+  }
+}
+
+// Button styles
+.btn-primary {
+  @include button-primary;
+}
+
+.btn-secondary {
+  @include button-secondary;
+}
+
+// Utility classes
+.text-center {
+  text-align: center;
+}
+
+.mt-1 { margin-top: $spacing-sm; }
+.mt-2 { margin-top: $spacing-md; }
+.mt-3 { margin-top: $spacing-lg; }
+.mt-4 { margin-top: $spacing-xl; }
+
+.mb-1 { margin-bottom: $spacing-sm; }
+.mb-2 { margin-bottom: $spacing-md; }
+.mb-3 { margin-bottom: $spacing-lg; }
+.mb-4 { margin-bottom: $spacing-xl; }
+
+// Ajuster les images responsives globalement
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Ajuster le texte responsive
+@media (max-width: 576px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 320px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+// Ajout de règles globales pour la réactivité
+* {
+  word-wrap: break-word;
+  min-width: 0; // Permet aux éléments flex de se rétrécir correctement
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Ajustement des conteneurs
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  overflow: hidden;
+}
+
+// Ajustement des boutons
+button, .btn {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+// Ajustement du texte responsive
+@media (max-width: 576px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 320px) {
+  html {
+    font-size: 12px;
+  }
+  
+  .container {
+    padding: 0 0.5rem;
+  }
+} 

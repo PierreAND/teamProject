@@ -1,0 +1,29 @@
+<div class="app-container" [ngClass]="{'session': isSession}">
+  <app-navigation *ngIf="!isSession"></app-navigation>
+  <main class="main-content" [class.hidden]="loadingService.isPageLoading()">
+    <router-outlet></router-outlet>
+  </main>
+  <main class="main-content-skeleton" [class.hidden]="!loadingService.isPageLoading()">
+    <div class="card">
+      <div class="rounded border border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900">
+        <div class="flex mb-4">
+          <div>
+            <p-skeleton width="10rem" styleClass="mb-2" />
+            <p-skeleton width="5rem" styleClass="mb-2" />
+            <p-skeleton height=".5rem" />
+          </div>
+        </div>
+        <div class="mb-4">
+        <p-skeleton width="100%" height="150px" />
+        </div>
+        <p-skeleton width="100%" height="150px" />
+        <div class="flex justify-between mt-4">
+          <p-skeleton width="4rem" height="2rem" />
+          <p-skeleton width="4rem" height="2rem" />
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <app-footer></app-footer>
+</div>

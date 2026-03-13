@@ -1,0 +1,12 @@
+import { inject } from '@adonisjs/core'
+import { CreateHikeDTO } from '../../../domain/dto/hike/createHike.dto.js'
+import { IHikeRepository } from '../../../domain/interfaces/IHike.repository.js'
+
+@inject()
+export class CreateHikeUsecase {
+  constructor(private readonly repository: IHikeRepository) {}
+
+  async execute(hike: CreateHikeDTO) {
+    return await this.repository.create(hike)
+  }
+}

@@ -1,0 +1,114 @@
+name: Deploy Backend to Heroku
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:latest
+        env:
+          POSTGRES_DB: test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5434:5432
+    steps:
+      - uses: actions/checkout@v2
+      - name: Set up Node.js
+        uses: actions/setup-node@v1
+        with:
+          node-version: '18'
+    # install dependencies
+      - name: Install dependencies
+        run: npm install
+        working-directory: ./backend
+    # run migrations
+      - name: Run migrations
+        env:
+          DB_HOST: 0.0.0.0
+          DB_PORT: 5434
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          DB_DATABASE: test
+          SESSION_DRIVER: cookie
+          HOST: 0.0.0.0
+          APP_KEY: randotrackappkey
+          LIMITER_STORE: database
+          NODE_ENV: development
+          LOG_LEVEL: debug
+          PORT: 3333
+        run: node ace migration:run
+        working-directory: ./backend
+    # run tests
+      - name: Run tests
+        run: node ace test
+        working-directory: ./backend
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5434
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          DB_DATABASE: test
+          SESSION_DRIVER: memory
+          LIMITER_STORE: database
+          NODE_ENV: development
+          LOG_LEVEL: debug
+          PORT: 3333
+          HOST: 0.0.0.0
+          APP_KEY: randotrackappkey
+
+  build-and-deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+  # Login to Heroku Container registry
+      - name: Login to Heroku Container registry
+        run: heroku container:login
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+  # npm install
+      - name: Build application
+        run: npm install
+        working-directory: ./backend
+  # Construire l'application
+      - name: Build application
+        run: npm run build
+        working-directory: ./backend
+  # Build Docker image
+      - name: Build Docker Image
+        run: docker build -t registry.heroku.com/${{ secrets.HEROKU_APP_NAME }}/web ./backend
+  # Push Docker image to Heroku
+      - name: Push Docker image to Heroku
+        run: docker push registry.heroku.com/${{ secrets.HEROKU_APP_NAME }}/web
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+  # Release Docker image to Heroku
+      - name: Release Docker image to Heroku
+        run: heroku container:release web -a ${{ secrets.HEROKU_APP_NAME }}
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+  # Run migrations on Heroku database
+      - name: Run migrations
+        run: heroku run "node build/ace migration:run --force" -a ${{ secrets.HEROKU_APP_NAME }}
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+
+      # Exécuter la commande depuis le dossier build
+#      - name: Run migrations
+ #       run: heroku run "node build/ace migration:run" -a ${{ secrets.HEROKU_APP_NAME }}
+  #      env:
+   #       HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+
+  # Run migrations on Heroku database
+ #     - name: Run migrations on Heroku
+  #      run: heroku run "node ace migration:run" -a ${{ secrets.HEROKU_APP_NAME }}
+   #     env:
+    #      HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}

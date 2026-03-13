@@ -1,0 +1,27 @@
+<div class="navigation-wrapper">
+  <nav class="navbar">
+    <div class="nav-content">
+      <a class="nav-brand" routerLink="/" style="cursor: pointer;">
+        <img src="/logo.png" alt="RandoTrack Logo" class="logo-image"/>
+        <span class="logo-text">RandoTrack</span>
+      </a>
+      
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="isMenuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" [class.open]="isMenuOpen">
+        <a routerLink="/parcours" routerLinkActive="active" (click)="closeMenu()">Parcours</a>
+        <a routerLink="/profil" routerLinkActive="active" (click)="closeMenu()">Profil</a>
+        <a href="#" (click)="goToList($event)" *ngIf="isLogged()">Mes Sessions</a>
+        <a href="#" (click)="logout()" *ngIf="isLogged()">Logout</a>
+        <a routerLink="/login" routerLinkActive="active" (click)="closeMenu()" *ngIf="!isLogged()">
+          <i class="user-icon">👤</i>
+          Login
+        </a>
+      </div>
+    </div>
+  </nav>
+</div> 

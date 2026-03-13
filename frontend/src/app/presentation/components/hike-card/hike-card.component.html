@@ -1,0 +1,55 @@
+<div class="hikes-section">
+  <div class="container">
+  <!--  <p-button
+        label="Ajouter une rando"
+        icon="pi pi-plus"
+        (onClick)="goToEditor()"
+        ></p-button>-->
+      <div class="actions-container">
+        <button class="btn-add" (click)="goToEditor()">
+          <i class="pi pi-plus"></i>
+          <span>Ajouter</span>
+        </button>
+        <button class="btn-filter" [ngClass]="{'active': filtering}" (click)="filter()" *ngIf="isLogged() && !isProfil">
+          <i class="pi pi-filter" *ngIf="!filtering"></i>
+          <i class="pi pi-filter-slash" *ngIf="filtering"></i>
+          &nbsp; Mes parcours
+        </button>
+      </div>
+
+
+    <div class="card-list">
+      <article class="card" *ngFor="let hike of hikes">
+        <div class="card-image">
+          <img
+        [src]="hike.imageUrl"
+        alt="{{ hike.title }}"
+/>
+
+          <div class="card-overlay">
+            <h3 class="card-title">{{ hike.title }}</h3>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="stats-row">
+            <div class="stat-tag">
+              <i class="stat-icon">🏃</i>
+              <span>{{ (hike.distance / 1000).toFixed(2) }} km</span>
+            </div>
+            <div class="stat-tag">
+              <i class="stat-icon">⛰️</i>
+              <span>{{ hike.elevation }} m</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-start" (click)="gotToSessionScreen(hike.id)">Commencer</button>
+            <button class="btn-details" (click)="onDetailsClick(hike)">Détails</button>
+            <button class="btn-delete" (click)="confirm1($event, hike.id)" *ngIf="isLogged() && filtering">Supprimer</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+  <p-confirmDialog />

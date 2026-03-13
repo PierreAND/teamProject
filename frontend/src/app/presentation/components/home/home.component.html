@@ -1,0 +1,30 @@
+<main class="home-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1>Explorez la nature avec RandoTrack</h1>
+      <p>Découvrez de nouveaux horizons et partagez vos aventures</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" routerLink="/map">Découvrir</button>
+        <button class="btn-secondary" routerLink="/about">En savoir plus</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Hikes Section -->
+  <app-home-hikes-section></app-home-hikes-section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2>Découvrez les super fonctionnalités de RandoTrack</h2>
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features">
+          <div class="feature-icon">{{feature.icon}}</div>
+          <h3>{{feature.title}}</h3>
+          <p>{{feature.description}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main> 

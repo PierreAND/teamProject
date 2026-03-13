@@ -1,0 +1,305 @@
+@import "../../../../styles/mixins";
+@import "../../../../styles/variables";
+
+.hikes-section {
+  padding: 3rem 0;
+  background-color: #f8f8f8;
+  position: relative;
+  overflow: hidden;
+
+  // &::before {
+  //   content: '';
+  //   position: absolute;
+  //   top: -50px;
+  //   left: 0;
+  //   right: 0;
+  //   height: 200px;
+  //   background: linear-gradient(135deg, $teal, darken($teal, 10%));
+  //   transform: skewY(-4deg);
+  //   transform-origin: 100%;
+  //   z-index: 0;
+  // }
+}
+
+.container {
+  @include container;
+  position: relative;
+  z-index: 1;
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  padding: 1rem;
+}
+
+.card {
+  background: $white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba($taupe, 0.1);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba($sage, 0.1);
+  min-height: 350px;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba($taupe, 0.15);
+  }
+
+  .card-title {
+    word-break: break-word;
+  }
+}
+
+.card-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba($dark, 0.01),
+    rgba($dark, 0.15)
+  );
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-end;
+
+  .card-title {
+    text-shadow: 0 1px 2px rgba($dark, 0.5);
+  }
+}
+
+.card-title {
+  @include title-font;
+  color: $white;
+  margin: 0;
+  font-size: 1.25rem;
+  text-shadow: 0 2px 4px rgba($dark, 0.3);
+}
+
+.card-content {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    to bottom,
+    rgba($peach, 0.05),
+    rgba($white, 0.1)
+  );
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.stat-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba($dark, 0.1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+
+  &:nth-child(1) {
+    background: rgba($teal, 0.15);
+    color: darken($teal, 10%);
+    border: 1px solid rgba($teal, 0.2);
+
+    i {
+      color: $teal;
+      font-size: 1.1rem;
+    }
+  }
+
+  &:nth-child(2) {
+    background: rgba($peach, 0.15);
+    color: darken($peach, 30%);
+    border: 1px solid rgba($peach, 0.2);
+
+    i {
+      color: darken($peach, 20%);
+      font-size: 1.1rem;
+    }
+  }
+
+  &.difficulty {
+    font-weight: 500;
+    text-transform: none;
+    font-size: 0.85rem;
+    letter-spacing: normal;
+
+    &.easy {
+      background: rgba($teal, 0.15);
+      color: darken($teal, 10%);
+      border: 1px solid rgba($teal, 0.2);
+    }
+    &.medium {
+      background: rgba($peach, 0.15);
+      color: darken($peach, 30%);
+      border: 1px solid rgba($peach, 0.2);
+    }
+    &.hard {
+      background: rgba($burgundy, 0.15);
+      color: $burgundy;
+      border: 1px solid rgba($burgundy, 0.2);
+    }
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba($dark, 0.15);
+  }
+
+  span {
+    font-family: $font-family-base;
+  }
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+
+  button {
+    flex: 1;
+    min-width: 100px;
+    white-space: nowrap;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+
+    &.btn-start {
+      background: $teal;
+      color: $white;
+      border: none;
+
+      &:hover {
+        background: darken($teal, 5%);
+        transform: translateY(-2px);
+      }
+    }
+
+    &.btn-details {
+      background: transparent;
+      border: 2px solid $teal;
+      color: $teal;
+
+      &:hover {
+        background: rgba($teal, 0.1);
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+@media (max-width: 1400px) {
+  .card-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-list {
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+  }
+
+  .card {
+    min-height: 300px;
+  }
+
+  .hikes-section::before {
+    height: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .card-actions {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+    }
+  }
+}
+
+.add_hike{
+  background-color: #53917E;
+}
+
+.actions-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-filter {
+  background: $taupe;
+  color: $white;
+  width: 150px;
+  height: 30px;
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border: none;
+
+  &:hover {
+    background: lighten($taupe, 15%);
+    transform: translateY(-2px);
+  }
+
+  &.active {
+    background: $white;
+    color: $taupe;
+  }
+}

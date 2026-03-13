@@ -1,0 +1,14 @@
+FROM node:latest
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY build ./build
+
+# Exécuter les migrations avant le démarrage
+#RUN node build/ace migration:run
+
+CMD ["node", "build/bin/server.js"]
